@@ -57,7 +57,7 @@ export default function ConsoleShell({ model: m, session, view, navigate, demoDa
   const hosted = session?.mode === 'SCANPLUS administrator';
   const tabs = [
     { id: 'dashboard', title: 'POS Security' },
-    { id: 'compliance', title: 'Compliance' },
+    { id: 'compliance', title: 'PCI-PTS Compliance' },
     { id: 'monitoring', title: 'Monitoring' },
   ];
   const activeTab = view === 'compliance' ? 'compliance' : ['monitoring', 'apps', 'deployments'].includes(view) ? 'monitoring' : 'dashboard';

@@ -127,7 +127,7 @@ function Controls({ model }) {
   const onlineNow = model.ready && online(device, model.now);
 
   return <>
-    <PageHead title="Compliance">
+    <PageHead title="PCI-PTS Compliance">
       <a className="button white pci-source" href={poiReference} target="_blank" rel="noopener noreferrer">
         PCI PTS reference <ArrowUpRight size={14} aria-hidden="true"/>
       </a>
