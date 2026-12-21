@@ -74,9 +74,12 @@
   background: linear-gradient(99deg, #e2d9f2, #ded2f6 48%, #e0d8f3 var(--fade-start), #cfbce999, #bfa8e526, transparent);
 }
 .dark .cms-logo::before {
-  background: linear-gradient(99deg, #a89bc9, #c1afe1 48%, #b6a1d9 var(--fade-start), #8470b799, #6853ac26, transparent);
+  background: linear-gradient(99deg, #202252, #25275d 48%, #20224d var(--fade-start), #1b1d3b99, #191a3126, transparent);
 }
 .cms-logo img { max-width: 166px; height: 33px; }
+.dark .cms-logo img {
+  filter: contrast(.83) brightness(1.4) drop-shadow(0 0 2px #a3afff40);
+}
 @media (prefers-reduced-motion: no-preference) {
   .cms-header { transition: background-color .28s var(--motion-ease), border-color .28s var(--motion-ease); }
   .cms-logo img { transition: transform .22s var(--motion-ease); }

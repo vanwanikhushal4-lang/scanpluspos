@@ -67,7 +67,8 @@ export default function ConsoleShell({ model: m, session, view, navigate, demoDa
   return <div className="cms-shell">
     <header className="cms-header">
       <button className="cms-logo" onClick={() => navigate('dashboard')} aria-label="ScanPlus POS Security dashboard">
-        <img src="/img/darklogo.svg" alt="ScanPlus POS Security"/>
+        <img className="dark:hidden" src="/img/darklogo.svg" alt="ScanPlus POS Security"/>
+        <img className="hidden dark:block" src="/img/lightlogo.svg" alt="ScanPlus POS Security"/>
       </button>
       <nav className="cms-topnav" aria-label="Workspaces">{tabs.map(tab => <button key={tab.id} aria-current={activeTab === tab.id ? 'page' : undefined} className={activeTab === tab.id ? 'active' : ''} onClick={() => navigate(tab.id)}>{tab.title}</button>)}</nav>
       <div className="cms-header-actions">
