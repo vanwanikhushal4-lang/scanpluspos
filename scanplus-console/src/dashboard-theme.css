@@ -71,7 +71,10 @@
   z-index: -1;
   pointer-events: none;
   inset: 0 calc(-37px - var(--logo-space)) 0 -14px;
-  background: linear-gradient(99deg, #daefff, #eef1ff 48%, #dfe6ff var(--fade-start), #c4cffa99, #9bb1ff26, transparent);
+  background: linear-gradient(99deg, #e2d9f2, #ded2f6 48%, #e0d8f3 var(--fade-start), #cfbce999, #bfa8e526, transparent);
+}
+.dark .cms-logo::before {
+  background: linear-gradient(99deg, #a89bc9, #c1afe1 48%, #b6a1d9 var(--fade-start), #8470b799, #6853ac26, transparent);
 }
 .cms-logo img { max-width: 166px; height: 33px; }
 @media (prefers-reduced-motion: no-preference) {
