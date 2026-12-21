@@ -66,7 +66,9 @@ export default function ConsoleShell({ model: m, session, view, navigate, demoDa
   const up = m.selected && online(m.selected, m.now), state = m.selected ? protectionLabel(m.selected) : 'Awaiting device';
   return <div className="cms-shell">
     <header className="cms-header">
-      <button className="cms-logo" onClick={() => navigate('dashboard')} aria-label="ScanPlus POS Security dashboard"><img className="dark:hidden" src="/img/darklogo.svg" alt="ScanPlus POS Security"/><img className="hidden dark:block" src="/img/lightlogo.svg" alt="ScanPlus POS Security"/></button>
+      <button className="cms-logo" onClick={() => navigate('dashboard')} aria-label="ScanPlus POS Security dashboard">
+        <img src="/img/darklogo.svg" alt="ScanPlus POS Security"/>
+      </button>
       <nav className="cms-topnav" aria-label="Workspaces">{tabs.map(tab => <button key={tab.id} aria-current={activeTab === tab.id ? 'page' : undefined} className={activeTab === tab.id ? 'active' : ''} onClick={() => navigate(tab.id)}>{tab.title}</button>)}</nav>
       <div className="cms-header-actions">
         <button className="cms-theme" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? <Moon size={17}/> : <Sun size={17}/>}</button>

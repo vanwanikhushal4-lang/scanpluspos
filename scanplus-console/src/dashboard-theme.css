@@ -55,7 +55,30 @@
   border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent);
 }
 
+.cms-logo {
+  --logo-space: clamp(0px, 10vw - 80px, 20px);
+  --fade-start: 74%;
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  height: auto;
+  margin-right: var(--logo-space);
+}
+/* Anchor the fade to the logo so it ends before the workspace labels. */
+.cms-logo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 calc(-37px - var(--logo-space)) 0 -14px;
+  background: linear-gradient(99deg, #daefff, #eef1ff 48%, #dfe6ff var(--fade-start), #c4cffa99, #9bb1ff26, transparent);
+}
 .cms-logo img { max-width: 166px; height: 33px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cms-header { transition: background-color .28s var(--motion-ease), border-color .28s var(--motion-ease); }
+  .cms-logo img { transition: transform .22s var(--motion-ease); }
+  .cms-logo:active img { transform: scale(.97); }
+}
 .cms-topnav { gap: 4px; }
 .cms-shell .cms-topnav button {
   height: 31px;
@@ -377,6 +400,8 @@ button.bento-stat:hover, .bento-wireless-grid button:hover { background: var(--b
 @media (max-width: 680px) {
   :root { --rail-width: 46px; }
   .cms-header { gap: 8px; padding-inline: 10px; }
+  .cms-logo { --logo-space: 10px; --fade-start: 81%; }
+  .cms-logo::before { inset-inline: -10px -28px; }
   .cms-logo img { max-width: 121px; }
   .cms-header-actions { gap: 5px; }
   .cms-shell .cms-system { display: none; }
@@ -387,6 +412,11 @@ button.bento-stat:hover, .bento-wireless-grid button:hover { background: var(--b
 }
 @media (max-width: 570px) {
   .cms-header { height: 80px; min-height: 80px; }
+  .cms-logo { --logo-space: 0px; --fade-start: 68%; }
+  .cms-logo::before {
+    inset: -5px -66px -6px -10px;
+    mask-image: linear-gradient(black 82%, transparent);
+  }
   .cms-shell .cms-topnav { justify-content: flex-start; }
   .cms-shell .cms-topnav button { flex: 1 1 0; min-width: 0; padding-inline: 4px; height: 29px; font-size: 10px; line-height: 1.1; white-space: normal; }
   .cms-shell .cms-footer { padding-inline: 8px; }
